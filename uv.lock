@@ -163,9 +163,9 @@ requires-dist = [
 dev = [
     { name = "django-stubs", specifier = ">=6.1.2" },
     { name = "pytest", specifier = ">=8.3.3,<10" },
-    { name = "pytest-cov", specifier = ">=5.0.0,<8" },
-    { name = "pytest-django", specifier = ">=4.9.0,<5" },
-    { name = "pytest-dotenv", specifier = ">=0.5.2,<1" },
+    { name = "pytest-cov", specifier = ">=5.0.0" },
+    { name = "pytest-django", specifier = ">=4.9.0" },
+    { name = "pytest-dotenv", specifier = ">=0.5.2" },
     { name = "ruff", specifier = ">=0.17.6" },
     { name = "ty", specifier = ">=1.1.0" },
 ]
