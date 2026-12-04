@@ -50,6 +50,8 @@ dev = [
     "pytest-django>=4.9.0,<5",
     "ruff>=0.7.0,<0.15",
     "pytest-dotenv>=0.5.2,<1",
+    "ty>=1.1.0",
+    "django-stubs>=6.1.2",
 ]
 postgres = [
     "psycopg[binary]>=3.1,<4",
@@ -91,3 +93,6 @@ artifacts = ["README.rst"]
 
 [tool.hatch.build.targets.sdist]
 include = ["decide_host/**", "CHANGELOG.md"]
+
+[tool.ty.src]
+exclude = ["build", "attic"]
