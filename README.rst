@@ -28,8 +28,8 @@ bit snazzier but becoming difficult to maintain.
 This should more or less be working but should be considered beta. You
 should continue to save trial information locally.
 
-This software is licensed for you to use under the Gnu Public License,
-version 3. See COPYING for details
+This software is licensed for you to use under the BSD 3-Clause License. See
+COPYING for details.
 
 Quick start
 ~~~~~~~~~~~
