@@ -1,8 +1,13 @@
 # -*- mode: python -*-
 
+from typing import TYPE_CHECKING, cast
+
 from django.db import models
 from django.db.models import Count, JSONField, Max, Q
 from django.utils import timezone
+
+if TYPE_CHECKING:
+    from django.db.models.fields.related_descriptors import RelatedManager
 
 
 class EventQuerySet(models.QuerySet):
@@ -24,7 +29,7 @@ class Event(models.Model):
     )
     time = models.DateTimeField(db_index=True)
     data = JSONField()
-    objects = EventQuerySet.as_manager()
+    objects = cast(EventQuerySet, EventQuerySet.as_manager())
 
     def __str__(self):
         return f"{self.addr}:{self.name} @ {self.time.isoformat()}"
@@ -57,7 +62,7 @@ class Trial(models.Model):
     )
     time = models.DateTimeField(db_index=True)
     data = JSONField()
-    objects = TrialQuerySet.as_manager()
+    objects = cast(TrialQuerySet, TrialQuerySet.as_manager())
 
     def __str__(self):
         return f"{self.addr}:{self.subject} @ {self.time.isoformat()}"
@@ -82,7 +87,7 @@ class Controller(models.Model):
 
     id = models.AutoField(primary_key=True)
     name = models.SlugField(max_length=32, unique=True)
-    objects = ControllerQuerySet.as_manager()
+    objects = cast(ControllerQuerySet, ControllerQuerySet.as_manager())
 
     def __str__(self):
         return self.name
@@ -123,7 +128,8 @@ class Subject(models.Model):
 
     id = models.AutoField(primary_key=True)
     name = models.SlugField(max_length=36, unique=True)
-    objects = SubjectQuerySet.as_manager()
+    objects = cast(SubjectQuerySet, SubjectQuerySet.as_manager())
+    trial_set: "RelatedManager[Trial]"
 
     def n_trials_today(self):
         today_start = timezone.localtime(timezone.now()).replace(

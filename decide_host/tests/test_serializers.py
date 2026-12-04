@@ -1,4 +1,6 @@
 # -*- mode: python -*-
+from typing import cast
+
 import pytest
 from django.utils import timezone
 
@@ -31,7 +33,7 @@ def test_event_data_flattening(component, controller):
         data={"state": {"peck_left": True}},
     )
     serializer = EventSerializer(event)
-    data = serializer.data
+    data = cast(dict, serializer.data)
     assert data["name"] == component.name
     assert data["addr"] == controller.name
     assert "data" not in data, "data field was not flattened"
@@ -67,7 +69,7 @@ def test_trial_data_flattening(component, controller, subject):
         data={"experiment": "test", "stimulus": "stim-1"},
     )
     serializer = TrialSerializer(trial)
-    data = serializer.data
+    data = cast(dict, serializer.data)
     assert data["name"] == component.name
     assert data["addr"] == controller.name
     assert data["subject"] == subject.name

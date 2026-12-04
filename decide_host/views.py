@@ -4,6 +4,7 @@ import ipaddress
 import json
 import logging
 import math
+from typing import TYPE_CHECKING, cast
 
 from django.conf import settings
 from django.db.models import Q
@@ -19,6 +20,11 @@ from rest_framework.reverse import reverse
 from rest_framework.settings import api_settings
 
 from decide_host import __version__, api_version, models, renderers, serializers
+
+if TYPE_CHECKING:
+    _ListAPIView = generics.ListAPIView
+else:
+    _ListAPIView = object
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +105,7 @@ def parse_json_scalar(value: str):
     return _NOT_SCALAR
 
 
-class DataFieldFilterMixin:
+class DataFieldFilterMixin(_ListAPIView):
     """Provides filtering based on components of the data JSONField.
 
     Query string values are always strings, so for exact matches, values that
@@ -109,7 +115,7 @@ class DataFieldFilterMixin:
 
     """
 
-    key_lookups = frozenset(KeyTransform.get_lookups())
+    key_lookups = frozenset(KeyTransform.get_class_lookups())
 
     def filter_queryset(self, queryset):
         qs = super().filter_queryset(queryset)
@@ -120,14 +126,14 @@ class DataFieldFilterMixin:
             q = Q(**{key: value})
             lookup = key.rsplit("__", 1)[-1]
             if lookup == "exact" or lookup not in self.key_lookups:
-                parsed = parse_json_scalar(value)
+                parsed = parse_json_scalar(cast(str, value))
                 if parsed is not _NOT_SCALAR:
                     q |= Q(**{key: parsed})
             qs = qs.filter(q)
         return qs
 
 
-class StreamingNDJSONMixin:
+class StreamingNDJSONMixin(_ListAPIView):
     """Streams all results as newline-delimited JSON, without pagination, if
     the client requests `application/x-ndjson` in the Accept header (or uses
     `?format=ndjson`). Otherwise, responses are paginated as usual.
