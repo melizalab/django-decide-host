@@ -41,6 +41,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/melizalab/django-decide-host"
+Changelog = "https://github.com/melizalab/django-decide-host/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -62,11 +63,6 @@ addopts = "-v --no-migrations --cov=decide_host --cov-report=term-missing"
 testpaths = ["decide_host/tests"]
 env_files = [".env", ".test.env", "deploy.env"]
 
-[tool.black]
-line-length = 88
-target-version = ["py311"]
-include = '\.pyi?$'
-
 [tool.ruff]
 line-length = 88
 target-version = "py311"
@@ -79,7 +75,6 @@ select = [
     "F",  # pyflakes
     "I",  # isort
     "B",  # flake8-bugbear
-    "I",   # isort
     "PGH", # pygrep-hooks
     "RUF", # Ruff-specific
     "UP",  # pyupgrade
@@ -93,3 +88,6 @@ ignore = ["E221", "E501", "E701", "RUF012"]
 include = ["decide_host/**"]
 exclude = ["*test*"]
 artifacts = ["README.rst"]
+
+[tool.hatch.build.targets.sdist]
+include = ["decide_host/**", "CHANGELOG.md"]
